@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// 编辑区：题库、主题与报告均在这里。report 的五项与 labels 顺序对应。
+const CONFIG = {
+  "title": "你容易吸引什么样的恋人",
+  "brand": "心动邮局",
+  "subtitle": "凭第一反应，拆开写给你的心动来信。",
+  "disclaimer": "本测试仅供娱乐参考，不是专业心理评估",
+  "theme": {
+    "paper": "#fffaf4",
+    "pink": "#f9e4e3",
+    "ink": "#50333d",
+    "rose": "#932f51",
+    "line": "#e6cdca",
+    "muted": "#795c64",
+    "seal": "#bc526e"
+  },
+  "share": "我是{type}磁铁，你呢？测测你容易吸引什么样的恋人。",
+  "labels": [
+    "为什么会吸引他",
+    "相处建议",
+    "隐藏优势",
+    "小提醒",
+    "趣味彩蛋"
+  ],
+  "questions": [
+    {
+      "scene": "初次搭话",
+      "prompt": "朋友聚会上，有人过来搭话。你会怎么接？",
+      "options": [
+        {
+          "text": "笑着接梗，很快就聊开了",
+          "type": "sun"
+        },
+        {
+          "text": "先听一会儿，再慢慢回应",
+          "type": "moon"
+        },
+        {
+          "text": "记住他的名字，问问他喝什么",
+          "type": "warm"
+        },
+        {
+          "text": "大方介绍自己，说说最近在忙什么",
+          "type": "steady"
+        }
+      ]
+    },
+    {
+      "scene": "散步邀约",
+      "prompt": "第一次散步约在哪里，你会怎么选？",
+      "options": [
+        {
+          "text": "挑条安静的小路，边走边熟悉",
+          "type": "moon"
+        },
+        {
+          "text": "约在他下班顺路的公园",
+          "type": "warm"
+        },
+        {
+          "text": "发两个地点，一起定好时间",
+          "type": "steady"
+        },
+        {
+          "text": "约在河边，比谁先找到小狗",
+          "type": "pup"
+        }
+      ]
+    },
+    {
+      "scene": "约会插曲",
+      "prompt": "约会时，他把咖啡洒在了袖口。你会？",
+      "options": [
+        {
+          "text": "递上纸巾，陪他去洗手台",
+          "type": "warm"
+        },
+        {
+          "text": "跟店员借湿布，顺手清出桌面",
+          "type": "steady"
+        },
+        {
+          "text": "举起自己的污渍袖口，和他碰个肘",
+          "type": "pup"
+        },
+        {
+          "text": "等他坐好，再接回刚聊到的故事",
+          "type": "soul"
+        }
+      ]
+    },
+    {
+      "scene": "周末空档",
+      "prompt": "突然多出半天空闲，你想约他做什么？",
+      "options": [
+        {
+          "text": "订好一直想去的展，再一起吃饭",
+          "type": "steady"
+        },
+        {
+          "text": "去玩双人街机，输家请冰淇淋",
+          "type": "pup"
+        },
+        {
+          "text": "各挑一本旧书，交换喜欢的段落",
+          "type": "soul"
+        },
+        {
+          "text": "去逛花市，挑一束亮色的花",
+          "type": "sun"
+        }
+      ]
+    },
+    {
+      "scene": "聊天日常",
+      "prompt": "他发来一张糊掉的月亮照片，你回什么？",
+      "options": [
+        {
+          "text": "用手电筒拍个更糊的，跟他比赛",
+          "type": "pup"
+        },
+        {
+          "text": "“拍下它的时候，你在想什么？”",
+          "type": "soul"
+        },
+        {
+          "text": "“收到月亮投递！今晚心情加分。”",
+          "type": "sun"
+        },
+        {
+          "text": "回一张此刻窗外的夜色",
+          "type": "moon"
+        }
+      ]
+    },
+    {
+      "scene": "电影散场",
+      "prompt": "片尾灯亮了，他问你最喜欢哪一幕。你会？",
+      "options": [
+        {
+          "text": "聊那个没人说再见的结尾",
+          "type": "soul"
+        },
+        {
+          "text": "模仿最好笑的台词，两个人一起笑",
+          "type": "sun"
+        },
+        {
+          "text": "走到人少的地方，再说自己的感受",
+          "type": "moon"
+        },
+        {
+          "text": "先问他刚才看到哪里红了眼眶",
+          "type": "warm"
+        }
+      ]
+    },
+    {
+      "scene": "临时改约",
+      "prompt": "期待的野餐碰上大雨，你先回他哪句？",
+      "options": [
+        {
+          "text": "“换成窗边听雨，也挺浪漫！”",
+          "type": "sun"
+        },
+        {
+          "text": "“我找到一家有空位的店，去吗？”",
+          "type": "steady"
+        },
+        {
+          "text": "“带上桌游，我们室内开赛！”",
+          "type": "pup"
+        },
+        {
+          "text": "“雨声像你给我听过的那首歌。”",
+          "type": "soul"
+        }
+      ]
+    },
+    {
+      "scene": "消息间隙",
+      "prompt": "他今天话很少，你想怎样陪他？",
+      "options": [
+        {
+          "text": "留一句“我在”，给他一点独处时间",
+          "type": "moon"
+        },
+        {
+          "text": "问他想聊聊，还是想一起吃口热的",
+          "type": "warm"
+        },
+        {
+          "text": "发个自制表情包，等他来接招",
+          "type": "pup"
+        },
+        {
+          "text": "分享一首歌，说哪句让我想到他",
+          "type": "soul"
+        }
+      ]
+    },
+    {
+      "scene": "小小庆祝",
+      "prompt": "他终于忙完一个大项目，你怎么庆祝？",
+      "options": [
+        {
+          "text": "用他最爱的零食做个迷你奖杯",
+          "type": "sun"
+        },
+        {
+          "text": "把他随口夸过的小店悄悄收藏好，约他去",
+          "type": "moon"
+        },
+        {
+          "text": "接他下班，再让他挑个舒服的位置",
+          "type": "warm"
+        },
+        {
+          "text": "问清哪晚有空，订好庆祝晚餐",
+          "type": "steady"
+        }
+      ]
+    },
+    {
+      "scene": "口味分歧",
+      "prompt": "第一次一起点菜，你们偏偏想吃不同的。你会？",
+      "options": [
+        {
+          "text": "笑着提议各点一道，互相尝一口",
+          "type": "sun"
+        },
+        {
+          "text": "问他有没有忌口，再一起选",
+          "type": "warm"
+        },
+        {
+          "text": "定个预算，轮流选招牌菜",
+          "type": "steady"
+        },
+        {
+          "text": "猜拳决定谁先点，下一轮交换",
+          "type": "pup"
+        }
+      ]
+    },
+    {
+      "scene": "旅行纪念",
+      "prompt": "短途旅行回来，你最想留下哪件纪念？",
+      "options": [
+        {
+          "text": "一张只有背影的胶片照片",
+          "type": "moon"
+        },
+        {
+          "text": "两人在地图上画过的路线",
+          "type": "steady"
+        },
+        {
+          "text": "抓娃娃机里赢来的歪头小熊",
+          "type": "pup"
+        },
+        {
+          "text": "一段录下海浪和两人闲聊的声音",
+          "type": "soul"
+        }
+      ]
+    },
+    {
+      "scene": "送到楼下",
+      "prompt": "约会结束后，他问下次还能见面吗。你会？",
+      "options": [
+        {
+          "text": "笑着说“好呀，下次带你吃我的私藏！”",
+          "type": "sun"
+        },
+        {
+          "text": "点点头，回家发去想一起看的展",
+          "type": "moon"
+        },
+        {
+          "text": "说当然，再提醒他到家报个平安",
+          "type": "warm"
+        },
+        {
+          "text": "告诉他，今晚哪一刻让你也想有下次",
+          "type": "soul"
+        }
+      ]
+    }
+  ],
+  "results": {
+    "warm": {
+      "name": "暖男守护型",
+      "motif": "被记住的小事",
+      "tags": [
+        "细腻回应",
+        "安心感"
+      ],
+      "report": [
+        "你会记得他咖啡里少放糖。他习惯照顾别人，遇到也能接住自己的人，就很想再靠近一点。",
+        "下次他说“我来吧”，试着让他帮一次，也告诉他怎样帮最合适。",
+        "你听得出一句“还好”背后的犹豫。",
+        "一直说“我都可以”，他也会猜错你的需要。",
+        "他的备忘录里，也许已经有了你的奶茶甜度。"
+      ],
+      "quote": "有人替你留灯，也有人记得灯下的你。"
+    },
+    "steady": {
+      "name": "成熟霸总型",
+      "motif": "并肩做决定",
+      "tags": [
+        "有主见",
+        "行动派"
+      ],
+      "report": [
+        "你能把“改天见”说成一个具体的下午。做事有章法的他，喜欢你愿意一起拿主意。",
+        "互相轮流安排约会，也给临时起意留半天空白。",
+        "出了岔子，你很快能找到下一步。",
+        "着急敲定安排时，容易漏听一句“我其实想……”。",
+        "你们的第一次心动，可能藏在一张双人订位单里。"
+      ],
+      "quote": "和你并肩，连绕远路也有了方向。"
+    },
+    "pup": {
+      "name": "年下犬系",
+      "motif": "一起玩到天黑",
+      "tags": [
+        "接得住梗",
+        "好奇心"
+      ],
+      "report": [
+        "你愿意认真参与一个傻乎乎的挑战。对热情直球的他来说，这就是最明白的欢迎。",
+        "喜欢他的主动就当面说，累了想安静也可以直说。",
+        "你能让第一次见面的人放下拘谨。",
+        "拿玩笑带过委屈，对方可能真的以为你没事。",
+        "他的相册里，大概藏着你笑到模糊的连拍。"
+      ],
+      "quote": "世界很大，先陪我把这局玩完吧。"
+    },
+    "moon": {
+      "name": "高冷神秘型",
+      "motif": "留一点空白",
+      "tags": [
+        "慢热",
+        "分寸感"
+      ],
+      "report": [
+        "你不急着填满沉默。一个平时惜字如金的人，在你身边反而有时间想好真正想说的话。",
+        "偶尔主动发出明确邀请，让他知道安静也可以是喜欢。",
+        "你察觉得到别人什么时候需要空间。",
+        "两个人都等暗示，一场约会就可能等没了。",
+        "他的长篇消息，或许只发给深夜还醒着的你。"
+      ],
+      "quote": "你给沉默留了座位，他便坐了下来。"
+    },
+    "sun": {
+      "name": "阳光治愈型",
+      "motif": "把日常点亮",
+      "tags": [
+        "松弛感",
+        "会发现快乐"
+      ],
+      "report": [
+        "你会为路边一束花停下来。他喜欢分享小快乐，而你总能认真接住那句“快看”。",
+        "开心时一起庆祝，低落时也允许彼此不用逗笑谁。",
+        "你很会把尴尬的意外变成共同的回忆。",
+        "急着说“没事啦”，有时会跳过真正的难过。",
+        "他看到奇形怪状的云，第一反应可能是发给你。"
+      ],
+      "quote": "你一抬头，普通的一天就有了晴色。"
+    },
+    "soul": {
+      "name": "灵魂共鸣型",
+      "motif": "交换内心的注脚",
+      "tags": [
+        "会倾听",
+        "想象力"
+      ],
+      "report": [
+        "你问的是“那一刻你在想什么”。喜欢深聊的他，终于遇到一个愿意听完故事的人。",
+        "聊到喜欢的歌，也约一次一起听现场的日子。",
+        "你能替模糊的情绪找到贴切的说法。",
+        "一句话反复琢磨太久，容易替对方写完独白。",
+        "你们的共同歌单里，可能有两首歌在偷偷对话。"
+      ],
+      "quote": "人群把声音放大，你却听见了我的小声话。"
+    }
+  }
+};
+</script><style>
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 12% 12%,var(--pink),transparent 58%),radial-gradient(ellipse at 100% 70%,var(--pink),transparent 55%)}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--rose);outline-offset:3px}[hidden]{display:none!important}
+header,main,footer{width:min(100% - 36px,950px);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:24px 0 15px;border-bottom:1px solid var(--line);color:var(--rose)}.brand{font-weight:750;letter-spacing:.14em}.icon{font-size:24px;vertical-align:-1px}.english,.eyebrow{font:italic 15px Georgia,serif;letter-spacing:.06em}.hero{position:relative;isolation:isolate;padding:42px 230px 29px 2px}.eyebrow{color:var(--rose);margin:0 0 10px}.hero h1,h2,h3{font-family:"Songti SC","STSong","SimSun",serif}.hero h1{font-size:clamp(32px,4.3vw,56px);letter-spacing:-.035em;line-height:1.24;margin:0 0 12px;color:var(--rose)}.sub{margin:0;color:var(--muted);font-size:15px}.mail{position:absolute;right:5%;top:23%;width:134px;height:87px;background:linear-gradient(147deg,transparent 49%,var(--line) 50%,transparent 51%),linear-gradient(-147deg,transparent 49%,var(--line) 50%,transparent 51%),var(--pink);border:1px solid var(--line);transform:rotate(-10deg);box-shadow:4px 6px 0 var(--line)}.mail:before{content:"♥";position:absolute;top:30%;left:40%;font:30px Georgia;color:var(--seal)}.mail:after{content:"AIR MAIL";position:absolute;right:-26px;top:-20px;border:3px double var(--seal);border-radius:50%;padding:8px 4px;color:var(--rose);font:italic 10px/2 Georgia;transform:rotate(22deg)}
+.sheet{border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:clamp(20px,4vw,44px);box-shadow:0 12px 40px color-mix(in srgb,var(--ink) 6%,transparent);overflow:hidden}.progressinfo,.scene,.nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}.progressinfo{font-size:13px;font-weight:650;color:var(--rose)}.track{height:5px;background:var(--pink);border-radius:5px;margin:9px 0 25px;overflow:hidden}.bar{height:100%;background:var(--seal);transition:width .18s}.scene{justify-content:flex-start;color:var(--muted);font-size:13px;letter-spacing:.08em}.scene i{width:22px;height:1px;background:var(--seal)}h2{font-size:clamp(23px,2.7vw,33px);line-height:1.5;margin:9px 0 21px}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.option{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);border-radius:9px;background:transparent;padding:15px;min-height:62px}.option b{font:italic 19px Georgia;color:var(--rose);background:var(--pink);border-radius:50%;min-width:30px;height:30px;display:grid;place-items:center}.option[aria-pressed=true],.option:hover{border-color:var(--rose);background:var(--pink)}.nav,.actions{margin-top:24px;border-top:1px dashed var(--line);padding-top:18px}.back,.primary,.secondary{border:0;border-radius:50px;padding:10px 18px}.back{background:transparent;padding-left:0}.primary{color:var(--paper);background:var(--rose)}.secondary{background:var(--pink);color:var(--rose)}button:disabled{opacity:.42;cursor:default}footer{text-align:center;font-size:12px;color:var(--muted);padding:20px 0 26px}.result{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1fr);gap:32px}.result img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px}.hint{text-align:center;color:var(--muted);font-size:12px}.report h2{color:var(--rose);margin:0}.report h3{font-size:17px;color:var(--rose);margin:15px 0 2px}.report p{margin:0;font-size:15px}.actions{justify-content:center;flex-wrap:wrap}textarea{width:100%;font:inherit}.status{text-align:center;color:var(--rose);margin:8px 0 0}.status:empty{display:none}
+@media(max-width:650px){header{padding:12px 0 8px}.hero{padding:22px 77px 18px 0}.hero h1{max-width:9em;font-size:30px}.hero .eyebrow{font-size:13px;margin-bottom:5px}.sub{font-size:13px}.mail{transform:scale(.52) rotate(-10deg);transform-origin:right center;right:8px;top:17%}.sheet{border-radius:13px;padding:17px}.track{margin-bottom:15px}.options,.result{grid-template-columns:1fr;gap:8px}.option{padding:10px 12px;min-height:46px;font-size:15px}.option b{min-width:26px;height:26px;font-size:16px}h2{font-size:22px;margin:8px 0 14px}.nav{margin-top:15px;padding-top:12px}.result{gap:15px}.result img{max-width:380px;margin:auto}.english{font-size:12px}footer{padding:14px 0}.hero .sub{max-width:22em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><span class="brand"><span class="icon" aria-hidden="true">✉</span> <span id="brand"></span></span><span class="english">Letters of Attraction</span></header>
+<main><div class="hero"><p class="eyebrow">The Love Letter Quiz</p><h1 id="title"></h1><p id="sub" class="sub"></p><div class="mail" aria-hidden="true"></div></div>
+<section class="sheet" id="quiz"><div class="progressinfo"><span id="count"></span><span>约 2 分钟</span></div><div class="track" role="progressbar" aria-label="当前题目" aria-valuemin="1" id="track"><div class="bar" id="bar"></div></div><div class="scene"><i></i><span id="scene"></span></div><h2 id="prompt" tabindex="-1"></h2><div class="options" id="options" role="group" aria-labelledby="prompt"></div><div class="nav"><button id="prev" class="back">← 上一题</button><button id="next" class="primary"></button></div></section>
+<section class="sheet" id="result" hidden><div class="result"><div><img id="poster" alt="专属心动分享卡"><p class="hint">长按保存或截图，分享你的心动来信</p></div><div class="report"><h2 tabindex="-1" id="resultName"></h2><div id="details"></div></div></div><div class="actions"><button class="primary" id="copy">复制分享文案</button><button class="secondary" id="restart">再测一次</button></div><p class="status" id="status" role="status"></p><textarea hidden id="manual" aria-label="手动复制分享文案" readonly></textarea></section></main><footer id="disclaimer"></footer>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const {questions,results,theme}=CONFIG;
+Object.entries(theme).forEach(([key,color])=>document.documentElement.style.setProperty("--"+key,color));
+document.title=CONFIG.title;
+for(const key of ["brand","title","disclaimer"]) el(key).textContent=CONFIG[key];
+el("sub").textContent=CONFIG.subtitle;
+let index=0, answers=[], shareText="";
+function render(focus=false){
+  const q=questions[index], n=questions.length;
+  el("count").textContent="第 "+(index+1)+"/"+n+" 题";
+  el("track").setAttribute("aria-valuemax",n);
+  el("track").setAttribute("aria-valuenow",index+1);
+  el("bar").style.width=(index+1)/n*100+"%";
+  el("scene").textContent=q.scene;
+  el("prompt").textContent=q.prompt;
+  el("options").replaceChildren();
+  q.options.forEach((opt,i)=>{
+    const b=document.createElement("button"), letter=document.createElement("b");
+    b.className="option"; letter.textContent=String.fromCharCode(65+i);
+    b.append(letter,document.createTextNode(opt.text));
+    b.setAttribute("aria-pressed",answers[index]===i);
+    b.onclick=()=>{
+      answers[index]=i;
+      [...el("options").children].forEach((item,j)=>item.setAttribute("aria-pressed",i===j));
+      el("next").disabled=false;
+    };
+    el("options").append(b);
+  });
+  el("prev").disabled=index===0;
+  el("next").disabled=answers[index]===undefined;
+  el("next").textContent=index===n-1?"拆开心动来信 →":"下一题 →";
+  if(focus) el("prompt").focus({preventScroll:true});
+}
+function winner(types){
+  const scores=new Map();
+  for(const type of types) scores.set(type,(scores.get(type)||0)+1);
+  const high=Math.max(...scores.values());
+  const leaders=[...scores].filter(([,score])=>score===high);
+  return leaders.length===1?leaders[0][0]:types[types.length-1];
+}
+el("prev").onclick=()=>{if(index>0){index--;render(true)}};
+el("next").onclick=()=>{
+  if(answers[index]===undefined)return;
+  if(index<questions.length-1){index++;render(true);return}
+  showResult(results[winner(answers.map((a,i)=>questions[i].options[a].type))]);
+};
+function poster(r){
+  const canvas=document.createElement("canvas");canvas.width=900;canvas.height=1200;
+  const g=canvas.getContext("2d");
+  const line=(x,y,a,b)=>{g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke()};
+  function label(s,y,size,color=theme.rose,serif=true){
+    g.font=(serif?"bold ":"")+size+"px "+(serif?"'Songti SC',SimSun,serif":"sans-serif");
+    g.fillStyle=color;g.textAlign="center";g.fillText(s,450,y,755);
+  }
+  g.fillStyle=theme.pink;g.fillRect(0,0,900,1200);
+  g.fillStyle=theme.paper;g.fillRect(35,35,830,1130);
+  g.strokeStyle=theme.line;g.lineWidth=2;g.strokeRect(52,52,796,1096);
+  label(CONFIG.brand+"  /  LOVE LETTERS",135,26,theme.muted,false);
+  label(CONFIG.title,235,50);
+  g.save();g.translate(450,435);g.rotate(-.09);g.fillStyle=theme.pink;g.fillRect(-145,-85,290,170);
+  g.strokeStyle=theme.seal;g.strokeRect(-145,-85,290,170);line(-145,-85,0,17);line(145,-85,0,17);
+  line(-145,85,-42,-11);line(145,85,42,-11);
+  g.textAlign="center";g.font="64px Georgia";g.fillStyle=theme.rose;g.fillText("♥",0,38);g.restore();
+  label("我容易吸引",620,28,theme.muted,false);label(r.name,720,85);
+  label("✦   "+r.tags.join("   ·   ")+"   ✦",800,31);
+  g.strokeStyle=theme.line;line(150,851,750,851);
+  label(r.motif,920,36);label(r.quote,991,32,theme.ink,false);
+  label(CONFIG.disclaimer,1100,20,theme.muted,false);
+  return canvas.toDataURL("image/png");
+}
+function showResult(r){
+  el("quiz").hidden=true;el("result").hidden=false;
+  el("poster").src=poster(r);el("poster").alt=r.name+" · "+r.tags.join("、")+"。"+r.quote;
+  el("resultName").textContent=r.name;el("details").replaceChildren();
+  CONFIG.labels.forEach((s,i)=>{
+    const h=document.createElement("h3"),p=document.createElement("p");h.textContent=s;p.textContent=r.report[i];el("details").append(h,p);
+  });
+  shareText=CONFIG.share.replace("{type}",r.name);
+  window.scrollTo(0,0);el("resultName").focus({preventScroll:true});
+}
+el("copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(shareText);el("status").textContent="已复制，可以粘贴分享了。"}
+  catch{
+    const field=el("manual");field.hidden=false;field.value=shareText;field.select();
+    let copied=false;try{copied=document.execCommand("copy")}catch{}
+    field.hidden=copied;el("status").textContent=copied?"已复制，可以粘贴分享了。":"请选择下方文案并复制。";
+  }
+};
+el("restart").onclick=()=>{
+  index=0;answers=[];el("result").hidden=true;el("quiz").hidden=false;
+  el("manual").hidden=true;el("status").textContent="";render(true);window.scrollTo(0,0);
+};
+render();
+</script></body></html>
